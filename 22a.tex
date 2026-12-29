@@ -1,0 +1,320 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[left=1.02in,right=1.02in,top=1.04in,bottom=1.02in,headheight=23pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{17374A}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{rulegray}{HTML}{9EB2B6}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={An upper bound for the tight knot constant and a gap for average crossings},pdfauthor={Research directed by Andrew Adams Schoen, AI-assisted draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\textsc{Tight knot constant}\enspace$\cdot$\enspace 22a}
+\fancyhead[R]{\color{accent}\small\textsc{Research note}\enspace$\cdot$\enspace 29 December 2026}
+\fancyfoot[L]{\color{ink}\footnotesize AI-assisted draft \enspace / \enspace Unrefereed}
+\fancyfoot[R]{\color{ink}\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\head}[2]{{\large\bfseries\color{ink}#1\quad #2\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\acn}{\operatorname{ACN}}
+\newcommand{\Len}{\operatorname{Len}}
+\newcommand{\dd}{\,d}
+\newcommand{\Om}{\Omega}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\pp}{\partial}
+\newcommand{\half}{\tfrac12}
+\newcommand{\tagline}[1]{{\sffamily\small\color{accent}#1\par}}
+\begin{document}
+{\fontsize{21.5}{25}\selectfont\color{ink}\bfseries
+An upper bound for the tight knot constant\\
+and a gap for average crossings\par}
+\medskip
+\tagline{Research directed by Andrew Adams Schoen \hfill Computer-assisted}
+\bigskip
+
+Write $c(K)$ for the least number of crossings in a diagram of a knot type $K$. Write $L(K)$ for the infimum of length divided by thickness over representatives of $K$, with thickness measured as a radius. The constant in entry 22a of the Optimization Constants project [1] is
+\[
+ C_{22a}=\inf_{c(K)>0}\frac{L(K)}{c(K)^{3/4}}.
+\]
+
+\sub{Theorem 1.} There are smooth single-component closed braids $\Gamma_j$ with thickness at least one, of types $K_j$ with $c(K_j)\to\infty$, such that
+\[
+  \lim_{j\to\infty}\frac{\Len(\Gamma_j)}{c(K_j)^{3/4}}<8.568830824320.
+\]
+In particular $C_{22a}<8.568830824320$. The previous reported ceiling was $8.56883928$ [4]. The construction uses Gu's realization [2], Tiruviluamala's field parametrization [3], new polynomial data and Pinho's exact verifier [4]. Sections 1 and 2 suffice for the upper bound if the limit is replaced by a limsup.
+
+\sub{Theorem 2.} For this same sequence, the mean number of crossings of a uniformly random orthogonal projection satisfies
+\[
+ \lim_{j\to\infty}\frac{\acn(\Gamma_j)}{c(K_j)}\ge 1.223440,\qquad
+ \lim_{j\to\infty}\frac{\Len(\Gamma_j)}{\acn(\Gamma_j)^{3/4}}<7.36605.
+\]
+Thus a proof based solely on an inequality $\Len(\Gamma)\ge b\,\acn(\Gamma)^{3/4}$ valid for \emph{every} unit-thick embedding cannot give $b\ge7.36605$. Tightening within these knot types can change both length and average crossing number.
+
+\sub{Why the counts differ.} A change of coordinates in a braid diagram makes almost all pairs turn in the same direction. In the original spatial embedding the axial return flow forces contributions of both signs to the crossing integral. We bound the negative part from below by integrating the numerator over pairs of cells before estimating the denominator.
+
+Section 7 gives a second arithmetic check of the bound and \S8 shows that the gap stays positive uniformly for this class of fields at bounded quotient.
+
+The earlier working note [5] estimates a ratio near $1.2727$ numerically for Gu's field and makes the crossing-number asymptotic conditional on an axial projection identity. Section 3 proves the asymptotic without that identity. Sections 4--6 give a one-sided certificate for a different field. Neither theorem settles sharpness or attainment.
+\newpage
+\head{1}{A field giving one thick knot in the limit}
+
+Use meridional coordinates $(r,z)$ in the open half-plane $r>0$. Let $D$ be bounded, $\psi$ smooth and positive in $D$, continuous and zero on its boundary, with only one critical point, a nondegenerate maximum. Set
+\[
+ b=\sqrt{1-|\nabla\psi|^2/r^2}>0,\quad
+ V=2\pi\int_D r\dd r\dd z,\quad H=4\pi\int_D\psi b\dd r\dd z .
+\]
+Let $\Omega$ be the solid of revolution and use the orthonormal cylindrical frame. The unit field and its meridional velocity in azimuthal time are
+\[
+ B=(u,b,v)=(-\psi_z/r,b,\psi_r/r),\qquad W=(-\psi_z,\psi_r)/b .
+\]
+
+\sub{Input from Gu [2, \S2].} With these hypotheses, even if the closure meets the axis, $C_{22a}\le\QQ=(2\sqrt3)^{1/2}V/H^{3/4}$. We give the precise features of that construction used here. First work on the compact annulus $D_\epsilon=\{\epsilon\le\psi\le\max\psi-\epsilon\}$. The circles $\psi=c$ have period $\mathcal T(c)=\oint_{\psi=c} b\,d\ell/|\nabla\psi|$. Let $da=\mathcal T(c)\,dc$ and take $\theta$ modulo one, increasing at speed $\omega(a)=1/\mathcal T(c)$ along the flow. The map $q(a,\theta)=(r,z)$ has $b\det Dq=1$. Indeed $\nabla\psi\cdot q_c=1$ and $q_\theta=\mathcal T W$.
+
+Projection of the meridional plane to $B^\perp$ multiplies area by $b$, so the transverse metric in these coordinates has unit area density. Gu packs nearly triangular arrays in small squares, adjusts them within the squares as the metric changes and merges the cycles of the closing permutation by exchanges in reserved corridors. We use the square moves, single-component closure and thickness proof of [2, \S\S2.1--2.4]. Their role is essential. A moment calculation on a field alone does not construct a knot.
+
+At fixed annulus and packing parameters, with spatial magnification $R$, there are $n=O(R^2)$ points $q_i(t)$ at each azimuth $t$. In the original unscaled coordinates, separation is $\gtrsim R^{-1}$ at equal time and $\dot q_i=W(q_i)+O(R^{-1})$. The measures $R^{-2}\sum_i\delta_{q_i(t)}$ tend weakly, uniformly in $t$, to $\rho b\,dr\,dz$ on the annulus. Motions confined to an $O(R^{-1})$ collar of a boundary may use the same coordinates on a slightly extended compact annulus. All constants here can depend on the fixed parameters.
+
+Here $V_\epsilon$ denotes the volume on the restricted annulus. The unscaled speed is $r/b+O(R^{-1})$. Hence $\Len/R^3\to\rho V_\epsilon$. For braid exponent $e$, up to sign,
+\[
+ e=\frac1\pi\int_0^{2\pi}\sum_{i<j}\frac{d}{dt}\arg(q_i-q_j)\dd t .
+\]
+In the iterated limit, $|e|/R^4\to\rho^2 H$ and $\rho\to1/(2\sqrt3)$, as in [2]. In the exponent integral the limiting double integral reduces to $-4\pi\int b\psi$ by symmetry and $\operatorname{div}(x/|x|^2)=2\pi\delta_0$ in the plane. The bound $c\ge|e|-n+1$ follows from slice--Bennequin [6], also applied to the mirror, and Seifert's algorithm.
+
+\newpage
+\head{2}{A degree-58 certificate}
+
+In \texttt{upper.json}, divide the three arrays \texttt{f\_int}, \texttt{Q\_int}, \texttt{P\_int} by $10^{12}$. Read them as coefficients of $F,Q,P$ of degrees $58,(58,26),(57,33)$ in $T_i(2r-1)$ and $T_i(2r-1)T_j(2w-1)$, radial index first. Here $T_i$ denotes a Chebyshev polynomial of the first kind. Set
+\[
+ \begin{gathered}
+ h=1-r,\qquad s=z/(\sqrt h F(r)),\qquad w=s^2,\qquad D=\{0<r<1,\ |s|<1\},\\
+ \Phi=1+hQ,\qquad \psi=r^2h(1-w)\Phi .
+ \end{gathered}
+\]
+The certificate uses polynomials in $r,w$, with derivatives taken in those variables.
+\begin{align*}
+ A&=\Phi-(1-w)\Phi_w, & U&=(2-3r)\Phi+rh\Phi_r,\\
+ X&=F[(1-w)U-rwA]+2rhw A F', & hE&=F^2-X^2-4r^2hwA^2 .
+\end{align*}
+At $r=1$, $\Phi=A=1$, $U=-1$ and $X=-F$, proving divisibility. In physical coordinates,
+\[
+ \psi_r/r=X/F,\qquad \psi_z/r=-2r\sqrt h\,sA/F,\qquad b=\sqrt{hE}/F.
+\]
+The integer verifier [4] converts to Bernstein coefficients and uses exact subdivision. It certifies $F,\Phi,E>0$ on the closed parameter square in respectively 4, 16, 44 terminal boxes. The degree of $E$ is $(235,54)$. The flux is positive inside and extends by zero to the boundary including the axis. Off $s=0$, criticality requires $A=U=0$, excluded on 11 boxes. On $s=0$ the only root of $U(r,0)$ lies in $[733/1024,367/512]$ with $U_r<0$, $A>0$. The Hessian is diagonal there with both entries negative.
+
+\sub{Exact moments.} Changing variables in the two integrals gives
+\[
+ v_0=V/\pi=4\int_0^1 r\sqrt h F\dd r,\qquad
+ H/\pi=8\int_0^1\!\!\int_0^1 r^2 h^2(1-s^2)\Phi\sqrt E\dd s\dd r.
+\]
+Replace $\sqrt E$ by $L_*=(3EP^2-E^2P^6)/2$ and denote the latter expression by $\ell$. Indeed $\sqrt E-L_*=\sqrt E(t-1)^2(t+2)/2$ with $t=\sqrt E P^2$. No accuracy assumption about the polynomial fit is needed. The moments of $r^i$ against $\sqrt h$ start at $2/3$ with successive ratios $2i/(2i+3)$. For $r^i w^j$ against $r^2h^2(1-s^2)$ the moments are
+\[
+ \frac4{(i+3)(i+4)(i+5)(2j+1)(2j+3)} .
+\]
+Pinho's verifier contracts the same moments after centering the coordinates. The exact rational outputs begin
+\[
+ v_0=0.833701133067159242\ldots,\qquad \ell=0.150047513794468663\ldots .
+\]
+Using the upper endpoint $\pi_+$ from alternating sums in Machin's formula gives the exact comparison
+\[
+ \QQ^4\le 12\pi_+ v_0^4/\ell^3
+ < (8568830824320/10^{12})^4 .
+\]
+This completes the proposed bound on $C_{22a}$ using [2]. The remaining sections concern what the diagrams and the embeddings actually count.
+\newpage
+\head{3}{A diagram with almost coherent pair rotations}
+
+\sub{Proposition.} On each fixed annulus with packing parameters fixed, Gu's closed braids satisfy $c(K_R)=|e_R|+O(R^2)$. The constant in the error term need not be uniform as the annulus expands.
+
+\sub{Change of coordinates.} Redraw the meridional annulus in the complex half-plane by
+\[
+ q(a,\theta)\longmapsto \zeta_0+\exp(-\lambda a-2\pi i\theta).
+\]
+Here $a$ increases inward and the Jacobian is positive. Place $\zeta_0$ so far right that even the whole rotated disk stays in $r>0$. On the annulus this is a smooth map with smooth inverse. The sign of the angular exponent ensures that increasing $a$ still goes toward the inner boundary with the same orientation. It extends to an orientation-preserving homeomorphism of a larger disk fixed on its boundary. Indeed use planar Schoenflies on the inner disks and annular coordinates on the outside, matching the circular boundary parameters by interpolating increasing lifts. Alexander's trick gives an isotopy. Applying this isotopy at every azimuth preserves knot type and exponent. The new drawing need not preserve thickness.
+
+Write $\zeta_i$ for the displaced point relative to $\zeta_0$. The limiting velocity is $-2\pi i\omega(a_i)\zeta_i$. When $a_1<a_2$, the derivative of $\arg(\zeta_1-\zeta_2)$ for these velocities differs from $-2\pi\omega(a_1)$ by at most
+\[
+ 2\pi\frac{|\omega(a_2)-\omega(a_1)|}{\exp(\lambda(a_2-a_1))-1}
+ \le 2\pi\,\operatorname{Lip}(\omega)/\lambda .
+\]
+At equal $a$ the error is zero. Choose $\lambda>2\operatorname{Lip}(\omega)/\min\omega$. Thus all limiting pair rotations have one sign with a uniform margin.
+
+\sub{Counting the exceptions.} Actual velocities add at most $C/(R|\zeta_1-\zeta_2|)$ to this estimate. The new coordinates are bi-Lipschitz on a fixed compact annulus, so separation is at least $c_0/R$. Angular derivatives stay bounded, and only pairs closer than $C'/R$ can reverse sign. At each time planar disk packing permits only $O(1)$ such neighbors per point. The resulting total variation of the wrong sign is $O(n)=O(R^2)$, even as the neighbor sets change.
+
+Rotate the meridional disk through a constant angle and project along the braid axis. Crossings correspond to equal projected radii at equal azimuth. Averaging over the rotation angle modulo $\pi$, the one-dimensional area formula gives mean diagram count
+\[
+ \frac1\pi\int_0^{2\pi}\sum_{i<j}\left|\frac{d}{dt}\arg(\zeta_i-\zeta_j)\right|\dd t
+ =|e_R|+O(R^2).
+\]
+For genericity one may first approximate the single periodic meridional path in $C^1$ by trigonometric polynomials. Perturb its finitely many initial strand values by trigonometric interpolation to avoid collinear triples there. Then triple collinearity occurs only at finitely many times by analyticity. Each pair direction is constant or has finitely many critical times. The exceptional angles are null. At fixed $R$ the knot type persists and the integral passes to the limit by positive separation. This proves the upper estimate on $c$ and \S1 supplies the reverse estimate.
+
+\newpage
+\head{4}{The signed and absolute Gauss integrals}
+
+Extend the field by zero outside $\Omega$. For spatial points $x,y$ define
+\[
+ N(x,y)=(x-y)\cdot(B(x)\times B(y)),\qquad
+ \AAc(B)=\frac1{4\pi}\iint\frac{|N(x,y)|}{|x-y|^3}\,dx\,dy .
+\]
+For an appropriate diagonal sequence of the thick embeddings in \S1 we claim
+\[
+ \frac{\Len(\Gamma_j)}{c(K_j)^{3/4}}\longrightarrow\QQ,\qquad
+ \frac{\acn(\Gamma_j)}{c(K_j)}\longrightarrow\frac{\AAc(B)}H .
+ \tag{1}
+\]
+
+\sub{The continuum limit.} Rescale space by $1/R$ and divide the resulting arclength measure by $R^2$. With the annulus and packing parameters fixed, the limiting measure is $\rho$ times volume on the solid annulus, by the row counts and speed in \S1. Tangents converge uniformly to $B$ at their locations. The secant area formula for projection crossings gives the absolute Gauss integral on the curve. Away from the diagonal, weak convergence of product measures gives the required integral limit.
+
+For detail near the diagonal, a ball of radius $u\ge2/R$ has normalized mass $O(u^3)$. The normal disks of radius $1/R$ over the arc inside it lie in a ball of radius $u+1/R$ and their volume equals disk area times arclength. Dyadic shells from $2/R$ to $\delta$ contribute $O(\delta)$ per point to the inverse-square majorant. This estimate alone would fail on arbitrarily short arcs. Below $2/R$, the thickness argument in [2, \S2.3] puts the points on one short arc. In rescaled space curvature is bounded uniformly at fixed annulus and packing parameters. Each tangent differs from the unit chord up to sign by $O(|x-y|)$, so the actual Gauss kernel is bounded there and the normalized mass is $O(R^{-3})$.
+
+Consequently $\acn/R^4$ tends to $\rho^2$ times the absolute integral on that annulus. Removing the level cutoffs uses dominated convergence against $|x-y|^{-2}$ on a bounded solid. Combining with \S3 and the exponent limit in \S1 proves (1). Take $R$ large at each fixed choice of the outer parameters before sending those parameters to their limits in the order of [2]. At stage $j$ one can make each normalized limit error (including the constant in the $O(R^2)$ error divided by $R^2$) less than $1/j$ by choosing $R$ sufficiently large. This proves Theorem 1 including existence of the displayed limit.
+
+\sub{Signed identity.} The signed counterpart of $\AAc$ equals $H$. In cylindrical components a compactly supported potential is
+\[
+ \mathcal P=\left(0,\ \psi/r,\ \int_r^\infty b(q,z)\,dq\right).
+\]
+Its distributional curl is $B$, with no axis mass since $\psi\le r^2/2$ and the last component is bounded. For smooth compactly supported potentials the Biot--Savart field of the curl differs from the potential by a gradient, by applying curl twice to convolution with $1/(4\pi|x|)$. The gradient pairs to zero with the divergence-free field. Mollify both fields and pass to the limit by bounded support, bounded densities and local integrability of $|x-y|^{-2}$. Finally, integrating the last term of $\int\mathcal P\cdot B$ by parts in $r$ doubles the azimuthal contribution, giving $4\pi\int_D\psi b=H$.
+\newpage
+\head{5}{A certificate for the negative part}
+
+Write $a_-=\max(-a,0)$. By \S4,
+\[
+ \frac{\AAc(B)}H-1=\frac1{2\pi H}\iint\frac{N(x,y)_-}{|x-y|^3}\,dx\,dy .
+ \tag{2}
+\]
+The azimuthal average of $N$ is $r_x b_x v_y+r_y b_y v_x$. At each height the total axial flux vanishes since $\int_0^\infty\psi_r\,dr=0$. Thus even integrating $-N$ over all $x$ and over $y$ with $v_y<0$ gives a positive result before insertion of the denominator. We recover more by keeping the relative azimuth.
+
+\sub{Cell integrals.} Put $t=\sqrt{1-r}$, so $z=t F s$ and $d\mu=r\,dr\,dz=2rt^2F\,dt\,ds$ as positive measures. For $s\ge0$ partition $0\le t,s\le1$ into $32\times20$ equal rectangles. On each cell integrate the two triples
+\[
+ (u,b,v),\qquad (-zb,zu-rv,rb)
+\]
+against $\mu$. They are $B$ and $x\times B$ in the local frame. Call the results $(U,T,V')$ and $(-W,G,C)$. The three polynomial integrands against $dt\,ds$ are
+\[
+ 4r^2t^3sA,\qquad 2rt^2 X,\qquad
+ 4r^2t^4 F s^2 A-2r^2 t^2 X
+\]
+for $U,V',G$. For $T,C,W$ use respectively the weights $p=2rt^3,\ 2r^2t^3,\ 2rt^4Fs$ times $\sqrt E$. With $m_j=\int p E^j$, H\"older and Cauchy--Schwarz give
+\[
+ \sqrt{m_1^3/m_2}\le\int p\sqrt E\le\sqrt{m_0m_1}.
+\]
+For the upper bound on $H/\pi$ use only the right inequality with weight $16r^2t^5(1-s^2)\Phi$ and sum the cell bounds. Reflection to negative $s$ changes the signs of $U,W$ only.
+
+\sub{Relative angle.} For cells $i,j$ and azimuth difference $\alpha=\phi_j-\phi_i$, the double integral of $N$ over the cells with the azimuths fixed is $m+p\cos\alpha+q\sin\alpha$, where
+\begin{align*}
+ m&= C_i V'_j+C_j V'_i,\\
+ p&=-W_i U_j+G_i T_j-W_j U_i+G_j T_i,\\
+ q&= W_i T_j+G_i U_j-W_j T_i-G_j U_i .
+\end{align*}
+This follows by rotating the two triples and taking dot products, since $N=(x\times B_x)\cdot B_y+(y\times B_y)\cdot B_x$. Divide the circle into 80 equal arcs. Replace sine and cosine on each arc by their \emph{means}, using endpoint differences of cosine and sine. If $J$ is an upper bound for this averaged cell integral and $D$ bounds every pair distance in the two cells and the arc, the contribution to the mean of the negative part divided by distance cubed is at least $(-J)_+/D^3$. This uses convexity of the negative part before division. It remains valid for cells meeting the singularity.
+
+\newpage
+\head{6}{Reproducing the two certified inequalities}
+
+\sub{Distances and counts.} On an arc in $[0,\pi]$ let $\alpha_+$ be its upper endpoint, using reflection for the other half. Let $d_r,d_z$ be the maximum coordinate differences and $r_i^+,r_j^+$ the upper radii. The checker rounds up the square root of
+\[
+ d_r^2+d_z^2+2r_i^+r_j^+(1-\cos\alpha_+).
+\]
+Height ranges come from the Bernstein hull of $tF(1-t^2)$ on each $t$ interval, times the $s$ interval. In (2), integration over the common azimuth and averaging the relative azimuth give a factor $2/(H/\pi)$. It suffices to take the first cell at positive height and the second at both signs, with another factor two by reflection. Unordered cell indices carry multiplicity two off the diagonal, since exchanging cells reverses the relative angle and the complete angular average is unchanged.
+
+\sub{Arithmetic.} The monomial moments of $y^j=(\sigma(1-2x^2))^j$ against $x^k$ in either coordinate follow from
+\[
+ (k+1+2j) I_j=[x^{k+1}y^j]_{\rm ends}+2j\sigma I_{j-1},
+ \qquad \sigma=\pm1.
+\]
+Here $I_j$ denotes the integral between the two endpoints. Use $\sigma=1$ for $t$, $-1$ for $s$. The code uses rational moments and outward rounding on a $10^{-14}$ grid for the resulting cell integrals and geometry. For trigonometric endpoints it takes 36 terms for each arctangent of Machin's formula and truncates $\pi$ to 45 places, with error below $2\cdot10^{-45}$. For sine and cosine the 36 terms on $[0,\pi]$ have error below $4^{72}/72!<10^{-58}$. Even after taking differences and dividing by the arc width the extra unit of padding on either side suffices.
+
+\sub{Finite results.} The checker finds $H/\pi\le0.15019049873198$ and returns a lower bound whose floor after multiplication by $10^6$ is $223440$. Since
+\[
+  (8.568830824320)^4 < (7.36605)^4(1.223440)^3 ,
+\]
+equations (1) and (2) give Theorem 2. All comparisons in this display can be made on integers.
+
+\sub{Replay.} Use Python 3.10 or later from the extracted archive. No packages are required.
+\begin{quote}\small\ttfamily
+python3 -I -B -S -O verify\_c22a\_v1.py upper.json\\
+python3 -I -B -S -O flux.py upper.json
+\end{quote}
+The first run must succeed before using the second, which shares its polynomial operations and assumes admissibility. The first verifier rejects ten supplied negative controls. The second also checks exact cancellation of axial flux on the upper half of the solid and the identity $\int zu\,d\mu=-\int rv\,d\mu$ there by polynomial integration. Both follow by parts from the zero boundary values of $\psi$. The second result is optional for the bound in Theorem 1. Input and code digests accompany the archive. Discovery used a regularized Newton search with a sampled barrier, followed by a weighted polynomial fit. Floating-point search decisions play no role in the proof.
+\newpage
+\head{7}{A second calculation of the two moments}
+
+The optional \texttt{cosine.py} check evaluates the strict comparison in \S2 directly from the coefficient arrays. It does not import the first verifier. It tests the moments only. Admissibility still uses the first verifier.
+
+\sub{An exact interpolation rule.} For a beta weight proportional to $x^{a-1}(1-x)^{b-1}$ on $[0,1]$, write $m_k$ for the moment of $T_k(2x-1)$. Integrating the derivative of $x^a(1-x)^b T_k(2x-1)$ gives $m_1=(a-b)m_0/(a+b)$ and
+\[
+ (k+a+b)m_{k+1}=2(a-b)m_k+(k-a-b)m_{k-1}.
+\]
+At nodes $x_j=(1+\cos\theta_j)/2$, $\theta_j=(2j+1)\pi/(2n)$, $0\le j<n$, a polynomial of degree below $n$ therefore integrates exactly with weights
+\[
+ w_j=\frac1n\left(m_0+2\sum_{k=1}^{n-1}m_k\cos(k\theta_j)\right)
+\]
+by discrete cosine orthogonality. For $v_0$ use $(a,b,m_0)=(2,3/2,4/15)$. For $\ell$ use $(3,3,1/30)$ in $r$ and $(1/2,2,2/3)$ in $w=s^2$. The helicity integrand after removing the weights has bidegree at most $(871,332)$, since $2(235,54)+6(57,33)+(59,26)=(871,332)$. The grid $1024\times512$ is sufficient. Division by $1-r$ in the expression for $E$ takes place only at interior nodes of the exact polynomial identity. Derivatives use the cosine expansion of $2k\,U_{k-1}(2x-1)$, with $U$ here denoting a Chebyshev polynomial of the second kind.
+
+\sub{Enclosures.} Put $S=2^{164}$. Repeated half angles with outward integer square roots enclose each cosine by two integers in units of $1/S$, checked to be at most $10^4$ units apart. Using lower endpoints in the formula for $w_j$ and rounding each exact $m_k$ down by less than one unit costs at most $2(10^4+1)+1$ units per weight. We allow $30000$. The sum of absolute normalized coefficients in each evaluated array, including derivatives, is checked to be at most $10^5$. Thus a product of two cosines, each known to $10^4$ units, costs less than $10^{10}$ units after summation and rounding. The remaining operations propagate a midpoint and an outward radius by integer arithmetic.
+
+\sub{Result.} Running \texttt{python3 -I -B -S -O cosine.py} gives
+\begin{align*}
+ 8337011330671592420899&\le 10^{22}v_0\le8337011330671592420900,\\
+ 1500475137944686631410&\le 10^{22}\ell\le1500475137944686631411.
+\end{align*}
+The upper endpoint for $v_0$, lower endpoint for $\ell$ and $\pi<3.141592653589793238463$ verify the same strict bound. The agreement gives an additional arithmetic check, leaving the geometric hypotheses and the realization as separate obligations.
+\newpage
+\head{8}{A uniform gap for the smooth vortex class}
+
+\sub{Proposition.} Under the hypotheses of \S1, if $H/V^{4/3}\ge h>0$ with $h\le1$, then
+\[
+ \frac{\AAc(B)}{H}\ge1+\frac{h^9}{1440\pi\cdot257^3}.
+\]
+The point is uniformity without any diameter bound. The estimate is much weaker numerically than the field-specific computation in \S5.
+
+\sub{Proof.} Rescale to $V=1$ (the flux scales as length squared), and put $p=\psi/r$, extended by zero. By the gradient constraint, $p\le r/2$. The meridional disk of radius $p/2$ centered at any point of $D$ lies inside $D$, since before the first boundary the decrease of $\psi$ is at most $(r+p/2)p/2<rp$. Its solid of revolution has volume at least $2\pi(3r/4)\pi(p/2)^2>rp^2$. Thus $p\le r^{-1/2}$, $p\le1$ and $H=2\int p b\,dx\le2$, with $dx$ spatial volume.
+
+Put $k=\min(H,1)$, $A=64/k^2$. Let $\varphi(r)$ equal one up to $A$, decrease linearly to zero at $2A$ and vanish thereafter. Let $P(z),M(z)$ denote the horizontal plane integrals of $\varphi v_+$ and $\varphi v_-$ at height $z$. Then
+\[
+ P-M=-2\pi\int\varphi'(r)\psi(r,z)\,dr\ge0,\qquad
+ \int(P-M)\,dz\le A^{-3/2}.
+\]
+The last bound uses $p\le A^{-1/2}$ on the transition and unit volume. On each plane multiply $\varphi$ wherever $v>0$ by $M/P$ (use one for $P=0$), obtaining a weight $\chi$ with zero weighted axial flux. Call a height bad if $M<P/2$. At bad heights $\max_{r\le A}\psi(r,z)\le P(z)/(2\pi)$, so the integral of $pb$ over bad heights with $r\le A$ is at most $2A\int(P-M)\,dz\le k/4$. On the set $G$ of good heights with $p\ge k/8$, one has $k/4\le r\le A$, $\chi\ge1/2$ and $\int_G pb\,dx\ge k/2-k/4-k/8=k/8$.
+
+Integrate $N_-$ with weight $\chi(x)\varphi(y)\mathbf1_{|z_x-z_y|\le1}$ to get $J$. Restrict to $v_y<0$ and replace $N_-$ by $-N$. In the azimuthal mean in \S5 the term containing $v_x$ cancels on each plane. For $x\in G$ the integral of $\varphi(y)(v_y)_-$ in the height window is at least
+\[
+ 2\pi\int_{z_x-1}^{z_x+1}\psi(r_x,z)\,dz-A^{-3/2}
+ \ge 2\pi r_x p(x)^2-k^3/512\ge(2\pi-1/2)r_xp(x)^2.
+\]
+Indeed the positive flux dominates the net flux up to $r_x$, and $\psi(r_x,z)\ge r_x(p(x)-|z-z_x|)_+$. Using $r\ge2p$ and H\"older against $b\,dx$ gives
+\[
+ J\ge\tfrac12(2\pi-1/2)\int_G r^2p^2 b\,dx
+ \ge2(2\pi-1/2)(k/8)^4>k^4/360 .
+\]
+On the weighted domain distances are at most $4A+1\le257/k^2$. Apply (2) with $H\le2k$ and $k\ge h$. \hfill$\square$
+\newpage
+\head{9}{Scope and sources}
+
+\sub{Why there is room to improve.} Even the exact quotient of the certified field can be strictly improved within the smooth field model. On a smooth off-axis boundary patch where $\psi$ extends $C^2$ and $b>0$, the interior first variation of $H/(4\pi)$ at fixed domain against a compactly supported perturbation has density
+\[
+ b+\operatorname{div}\left(\frac{\psi\nabla\psi}{r^2 b}\right).
+\]
+Its boundary value is $b+|\nabla\psi|^2/(r^2 b)=1/b>0$. A small nonnegative smooth bump supported immediately inside this patch increases $H$ at unchanged $V$. Its support can be chosen away from the maximum, with $b$ and $|\nabla\psi|$ bounded below, so a sufficiently small amplitude preserves admissibility. Our field has such patches at $w=1$, $0<r<1$. A smooth optimizer with this regularity would have to exhaust the gradient constraint on such boundary patches.
+
+The fact that single knots realize the field quotient in the limit does not prove that their tight representatives do, or that this variational model gives the optimal knot constant. The gap estimate concerns the stated sequence of embeddings. It does not impose that gap on arbitrary representatives of those knot types.
+
+\sub{Attribution and verification.} Andrew Adams Schoen set the research question and directed the investigation. OpenAI Codex assisted with the mathematical arguments, search, implementation, writing and automated checks. No independent human review is claimed. The marked bounds in the project are provisional. The new coefficient data adapt the field and method in [3,4]. Pinho's verifier is included unchanged under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The argument relies on the analytic realization [2]. A successful run checks the finite inequalities, not that realization or the topological arguments.
+
+\medskip
+{\large\bfseries\color{ink}References and reproducibility links\par}
+{\small
+\begin{enumerate}
+\setlength\itemsep{4pt}
+\item T. Tao, ed., \href{https://teorth.github.io/optimizationproblems/constants/22a.html}{Optimization Constants in Mathematics, 22a. Tight knot constant}. Unit tube-radius convention.
+\item A. Gu, \href{https://github.com/FireflySentinel/optimization-constants-llm-experiment/blob/a94acafd7bdd3b01971a4a340e88b0e388a61f01/tight-knot-constant/PROOF.md}{An upper bound $8.568893$ for the tight knot constant}, 14 Dec 2026, \S2, commit \texttt{a94acaf}.
+\item N. Tiruviluamala, \href{https://github.com/theslyprofessor/opt-certs-2026-12/tree/2c23ad9e8aaf3cea253842fe8b0950d6d6e2f8d3/C_22a_ub_v4}{Axis-segment meridional vortex for 22a, version 4}, 25 Dec 2026, commit \texttt{2c23ad9}.
+\item R. Pinho, \href{https://github.com/rpinho/math/tree/98b7a3a4e803a7f08d8430c9cc6601c445ba3327/c22a}{Degree-$(28,16)$ polynomial meridional vortex upper bound}, 27 Dec 2026, commit \texttt{98b7a3a}. V1 integer verifier and data.
+\item Claude Opus 5.5, prompted by A. R. Klotz, \href{https://github.com/aklotzlb/Physical-knot-theory-AI-results-/blob/main/Gu\%20spheromak\%20acn\%20ratio.pdf}{The spheromak knots of Gu have $\mathrm{acn}/C\to1.2727$}, working note, 22 Dec 2026, Proposition 2 and \S3.2.
+\item A. Shumakovitch, \href{https://arxiv.org/abs/math/0411643}{Rasmussen invariant, slice-Bennequin inequality, and sliceness of knots}, Corollary 1.D, equation (1.6).
+\end{enumerate}}
+\end{document}
